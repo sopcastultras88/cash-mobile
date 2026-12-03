@@ -1,0 +1,1406 @@
+{
+  "brigades": [
+    {
+      "id": "br-1",
+      "name": "Бригада 1",
+      "vehicle": "А 4217 МС",
+      "foreman": "Рагимов Т.",
+      "driver": "Алиев С.",
+      "cashierId": "u-1"
+    },
+    {
+      "id": "br-2",
+      "name": "Бригада 2",
+      "vehicle": "А 8830 МС",
+      "foreman": "Мамедов К.",
+      "driver": "Гусейнов Э.",
+      "cashierId": "u-2"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-1",
+      "login": "cashier.a",
+      "password": "demo",
+      "name": "Кассир A",
+      "brigadeId": "br-1"
+    },
+    {
+      "id": "u-2",
+      "login": "cashier.b",
+      "password": "demo",
+      "name": "Кассир B",
+      "brigadeId": "br-2"
+    }
+  ],
+  "atms": [
+    {
+      "id": "A0100001",
+      "address": "Нариманов, Э.Раджабли 12",
+      "status": "done",
+      "pos": {
+        "x": 0.377,
+        "y": 0.233
+      },
+      "order": {
+        "id": "ORD-45721",
+        "amount": 12000,
+        "currency": "AZN",
+        "planned": "09:10"
+      }
+    },
+    {
+      "id": "A0100002",
+      "address": "Ясамал, Шарифзаде 8",
+      "status": "active",
+      "pos": {
+        "x": 0.201,
+        "y": 0.522
+      },
+      "order": {
+        "id": "ORD-45722",
+        "amount": 24000,
+        "currency": "AZN",
+        "planned": "09:16"
+      }
+    },
+    {
+      "id": "A0100003",
+      "address": "Хатаи, Ахмедли 21",
+      "status": "pending",
+      "pos": {
+        "x": 0.558,
+        "y": 0.802
+      },
+      "order": {
+        "id": "ORD-45723",
+        "amount": 18500,
+        "currency": "AZN",
+        "planned": "09:22"
+      }
+    },
+    {
+      "id": "A0100004",
+      "address": "Бинагади, 8 км",
+      "status": "pending",
+      "pos": {
+        "x": 0.176,
+        "y": 0.445
+      },
+      "order": {
+        "id": "ORD-45724",
+        "amount": 12000,
+        "currency": "AZN",
+        "planned": "09:28"
+      }
+    },
+    {
+      "id": "A0100005",
+      "address": "Сураханы, пр. Хатаи 45",
+      "status": "done",
+      "pos": {
+        "x": 0.318,
+        "y": 0.533
+      },
+      "order": {
+        "id": "ORD-45725",
+        "amount": 12000,
+        "currency": "AZN",
+        "planned": "09:34"
+      }
+    },
+    {
+      "id": "A0100006",
+      "address": "Низами, ул. Низами 102",
+      "status": "problem",
+      "pos": {
+        "x": 0.729,
+        "y": 0.213
+      },
+      "order": {
+        "id": "ORD-45726",
+        "amount": 18500,
+        "currency": "AZN",
+        "planned": "09:40"
+      }
+    },
+    {
+      "id": "A0100007",
+      "address": "28 Мая, м. 28 Мая",
+      "status": "pending",
+      "pos": {
+        "x": 0.591,
+        "y": 0.557
+      },
+      "order": {
+        "id": "ORD-45727",
+        "amount": 12000,
+        "currency": "AZN",
+        "planned": "09:46"
+      }
+    },
+    {
+      "id": "A0100008",
+      "address": "Ахмедли, М.Хади 7",
+      "status": "pending",
+      "pos": {
+        "x": 0.554,
+        "y": 0.418
+      },
+      "order": {
+        "id": "ORD-45728",
+        "amount": 18500,
+        "currency": "AZN",
+        "planned": "09:52"
+      }
+    },
+    {
+      "id": "A0100009",
+      "address": "Гянджлик, Д.Алиева 33",
+      "status": "pending",
+      "pos": {
+        "x": 0.183,
+        "y": 0.764
+      },
+      "order": {
+        "id": "ORD-45729",
+        "amount": 24000,
+        "currency": "AZN",
+        "planned": "09:58"
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "id": "M1510001",
+      "address": "Нариманов, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.462,
+        "y": 0.548
+      }
+    },
+    {
+      "id": "M1510002",
+      "address": "Ясамал, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.839,
+        "y": 0.473
+      }
+    },
+    {
+      "id": "M1510003",
+      "address": "Хатаи, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.506,
+        "y": 0.57
+      }
+    },
+    {
+      "id": "M1510004",
+      "address": "Бинагади, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.248,
+        "y": 0.51
+      }
+    },
+    {
+      "id": "M1510005",
+      "address": "Сураханы, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.604,
+        "y": 0.734
+      }
+    },
+    {
+      "id": "M1510006",
+      "address": "Низами, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.175,
+        "y": 0.343
+      }
+    },
+    {
+      "id": "M1510007",
+      "address": "28 Мая, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.173,
+        "y": 0.748
+      }
+    },
+    {
+      "id": "M1510008",
+      "address": "Ахмедли, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.655,
+        "y": 0.134
+      }
+    },
+    {
+      "id": "M1510009",
+      "address": "Гянджлик, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.886,
+        "y": 0.872
+      }
+    },
+    {
+      "id": "M1510010",
+      "address": "Нариманов, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.623,
+        "y": 0.592
+      }
+    },
+    {
+      "id": "M1510011",
+      "address": "Ясамал, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.226,
+        "y": 0.112
+      }
+    },
+    {
+      "id": "M1510012",
+      "address": "Хатаи, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.523,
+        "y": 0.148
+      }
+    },
+    {
+      "id": "M1510013",
+      "address": "Бинагади, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.252,
+        "y": 0.294
+      }
+    },
+    {
+      "id": "M1510014",
+      "address": "Сураханы, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.124,
+        "y": 0.471
+      }
+    },
+    {
+      "id": "M1510015",
+      "address": "Низами, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.452,
+        "y": 0.774
+      }
+    },
+    {
+      "id": "M1510016",
+      "address": "28 Мая, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.515,
+        "y": 0.612
+      }
+    },
+    {
+      "id": "M1510017",
+      "address": "Ахмедли, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.5,
+        "y": 0.63
+      }
+    },
+    {
+      "id": "M1510018",
+      "address": "Гянджлик, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.466,
+        "y": 0.323
+      }
+    },
+    {
+      "id": "M1510019",
+      "address": "Нариманов, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.898,
+        "y": 0.897
+      }
+    },
+    {
+      "id": "M1510020",
+      "address": "Ясамал, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.772,
+        "y": 0.666
+      }
+    },
+    {
+      "id": "M1510021",
+      "address": "Хатаи, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.352,
+        "y": 0.284
+      }
+    },
+    {
+      "id": "M1510022",
+      "address": "Бинагади, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.331,
+        "y": 0.156
+      }
+    },
+    {
+      "id": "M1510023",
+      "address": "Сураханы, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.713,
+        "y": 0.42
+      }
+    },
+    {
+      "id": "M1510024",
+      "address": "Низами, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.777,
+        "y": 0.409
+      }
+    },
+    {
+      "id": "M1510025",
+      "address": "28 Мая, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.866,
+        "y": 0.778
+      }
+    },
+    {
+      "id": "M1510026",
+      "address": "Ахмедли, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.1,
+        "y": 0.268
+      }
+    },
+    {
+      "id": "M1510027",
+      "address": "Гянджлик, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.828,
+        "y": 0.476
+      }
+    },
+    {
+      "id": "M1510028",
+      "address": "Нариманов, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.884,
+        "y": 0.418
+      }
+    },
+    {
+      "id": "M1510029",
+      "address": "Ясамал, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.158,
+        "y": 0.604
+      }
+    },
+    {
+      "id": "M1510030",
+      "address": "Хатаи, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.723,
+        "y": 0.316
+      }
+    },
+    {
+      "id": "M1510031",
+      "address": "Бинагади, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.17,
+        "y": 0.366
+      }
+    },
+    {
+      "id": "M1510032",
+      "address": "Сураханы, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.871,
+        "y": 0.706
+      }
+    },
+    {
+      "id": "M1510033",
+      "address": "Низами, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.194,
+        "y": 0.297
+      }
+    },
+    {
+      "id": "M1510034",
+      "address": "28 Мая, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.181,
+        "y": 0.148
+      }
+    },
+    {
+      "id": "M1510035",
+      "address": "Ахмедли, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.738,
+        "y": 0.242
+      }
+    },
+    {
+      "id": "M1510036",
+      "address": "Гянджлик, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.547,
+        "y": 0.458
+      }
+    },
+    {
+      "id": "M1510037",
+      "address": "Нариманов, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.253,
+        "y": 0.686
+      }
+    },
+    {
+      "id": "M1510038",
+      "address": "Ясамал, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.205,
+        "y": 0.615
+      }
+    },
+    {
+      "id": "M1510039",
+      "address": "Хатаи, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.193,
+        "y": 0.437
+      }
+    },
+    {
+      "id": "M1510040",
+      "address": "Бинагади, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.27,
+        "y": 0.316
+      }
+    },
+    {
+      "id": "M1510041",
+      "address": "Сураханы, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.877,
+        "y": 0.743
+      }
+    },
+    {
+      "id": "M1510042",
+      "address": "Низами, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.343,
+        "y": 0.808
+      }
+    },
+    {
+      "id": "M1510043",
+      "address": "28 Мая, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.269,
+        "y": 0.415
+      }
+    },
+    {
+      "id": "M1510044",
+      "address": "Ахмедли, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.784,
+        "y": 0.613
+      }
+    },
+    {
+      "id": "M1510045",
+      "address": "Гянджлик, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.18,
+        "y": 0.891
+      }
+    },
+    {
+      "id": "M1510046",
+      "address": "Нариманов, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.271,
+        "y": 0.307
+      }
+    },
+    {
+      "id": "M1510047",
+      "address": "Ясамал, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.718,
+        "y": 0.363
+      }
+    },
+    {
+      "id": "M1510048",
+      "address": "Хатаи, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.337,
+        "y": 0.159
+      }
+    },
+    {
+      "id": "M1510049",
+      "address": "Бинагади, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.172,
+        "y": 0.566
+      }
+    },
+    {
+      "id": "M1510050",
+      "address": "Сураханы, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.294,
+        "y": 0.581
+      }
+    },
+    {
+      "id": "M1510051",
+      "address": "Низами, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.397,
+        "y": 0.463
+      }
+    },
+    {
+      "id": "M1510052",
+      "address": "28 Мая, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.867,
+        "y": 0.487
+      }
+    },
+    {
+      "id": "M1510053",
+      "address": "Ахмедли, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.56,
+        "y": 0.793
+      }
+    },
+    {
+      "id": "M1510054",
+      "address": "Гянджлик, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.246,
+        "y": 0.223
+      }
+    },
+    {
+      "id": "M1510055",
+      "address": "Нариманов, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.827,
+        "y": 0.754
+      }
+    },
+    {
+      "id": "M1510056",
+      "address": "Ясамал, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.3,
+        "y": 0.252
+      }
+    },
+    {
+      "id": "M1510057",
+      "address": "Хатаи, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.692,
+        "y": 0.852
+      }
+    },
+    {
+      "id": "M1510058",
+      "address": "Бинагади, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.257,
+        "y": 0.86
+      }
+    },
+    {
+      "id": "M1510059",
+      "address": "Сураханы, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.806,
+        "y": 0.583
+      }
+    },
+    {
+      "id": "M1510060",
+      "address": "Низами, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.437,
+        "y": 0.183
+      }
+    },
+    {
+      "id": "M1510061",
+      "address": "28 Мая, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.131,
+        "y": 0.87
+      }
+    },
+    {
+      "id": "M1510062",
+      "address": "Ахмедли, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.291,
+        "y": 0.664
+      }
+    },
+    {
+      "id": "M1510063",
+      "address": "Гянджлик, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.306,
+        "y": 0.759
+      }
+    },
+    {
+      "id": "M1510064",
+      "address": "Нариманов, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.577,
+        "y": 0.335
+      }
+    },
+    {
+      "id": "M1510065",
+      "address": "Ясамал, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.24,
+        "y": 0.676
+      }
+    },
+    {
+      "id": "M1510066",
+      "address": "Хатаи, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.155,
+        "y": 0.283
+      }
+    },
+    {
+      "id": "M1510067",
+      "address": "Бинагади, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.547,
+        "y": 0.782
+      }
+    },
+    {
+      "id": "M1510068",
+      "address": "Сураханы, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.591,
+        "y": 0.324
+      }
+    },
+    {
+      "id": "M1510069",
+      "address": "Низами, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.834,
+        "y": 0.263
+      }
+    },
+    {
+      "id": "M1510070",
+      "address": "28 Мая, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.113,
+        "y": 0.315
+      }
+    },
+    {
+      "id": "M1510071",
+      "address": "Ахмедли, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.457,
+        "y": 0.148
+      }
+    },
+    {
+      "id": "M1510072",
+      "address": "Гянджлик, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.241,
+        "y": 0.395
+      }
+    },
+    {
+      "id": "M1510073",
+      "address": "Нариманов, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.558,
+        "y": 0.205
+      }
+    },
+    {
+      "id": "M1510074",
+      "address": "Ясамал, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.39,
+        "y": 0.813
+      }
+    },
+    {
+      "id": "M1510075",
+      "address": "Хатаи, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.884,
+        "y": 0.626
+      }
+    },
+    {
+      "id": "M1510076",
+      "address": "Бинагади, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.653,
+        "y": 0.568
+      }
+    },
+    {
+      "id": "M1510077",
+      "address": "Сураханы, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.212,
+        "y": 0.128
+      }
+    },
+    {
+      "id": "M1510078",
+      "address": "Низами, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.114,
+        "y": 0.828
+      }
+    },
+    {
+      "id": "M1510079",
+      "address": "28 Мая, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.661,
+        "y": 0.87
+      }
+    },
+    {
+      "id": "M1510080",
+      "address": "Ахмедли, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.117,
+        "y": 0.609
+      }
+    },
+    {
+      "id": "M1510081",
+      "address": "Гянджлик, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.486,
+        "y": 0.684
+      }
+    },
+    {
+      "id": "M1510082",
+      "address": "Нариманов, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.355,
+        "y": 0.899
+      }
+    },
+    {
+      "id": "M1510083",
+      "address": "Ясамал, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.16,
+        "y": 0.537
+      }
+    },
+    {
+      "id": "M1510084",
+      "address": "Хатаи, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.69,
+        "y": 0.82
+      }
+    },
+    {
+      "id": "M1510085",
+      "address": "Бинагади, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.69,
+        "y": 0.663
+      }
+    },
+    {
+      "id": "M1510086",
+      "address": "Сураханы, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.735,
+        "y": 0.832
+      }
+    },
+    {
+      "id": "M1510087",
+      "address": "Низами, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.381,
+        "y": 0.648
+      }
+    },
+    {
+      "id": "M1510088",
+      "address": "28 Мая, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.821,
+        "y": 0.797
+      }
+    },
+    {
+      "id": "M1510089",
+      "address": "Ахмедли, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.434,
+        "y": 0.732
+      }
+    },
+    {
+      "id": "M1510090",
+      "address": "Гянджлик, 8 км",
+      "accepted": false,
+      "brigadeId": "br-1",
+      "pos": {
+        "x": 0.791,
+        "y": 0.558
+      }
+    },
+    {
+      "id": "M1520001",
+      "address": "Сураханы, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.6,
+        "y": 0.406
+      }
+    },
+    {
+      "id": "M1520002",
+      "address": "Низами, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.566,
+        "y": 0.587
+      }
+    },
+    {
+      "id": "M1520003",
+      "address": "28 Мая, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.164,
+        "y": 0.612
+      }
+    },
+    {
+      "id": "M1520004",
+      "address": "Ахмедли, 8 км",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.895,
+        "y": 0.804
+      }
+    },
+    {
+      "id": "M1520005",
+      "address": "Гянджлик, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.683,
+        "y": 0.411
+      }
+    },
+    {
+      "id": "M1520006",
+      "address": "Нариманов, пр. Хатаи 45",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.688,
+        "y": 0.565
+      }
+    },
+    {
+      "id": "M1520007",
+      "address": "Ясамал, ул. Низами 102",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.452,
+        "y": 0.771
+      }
+    },
+    {
+      "id": "M1520008",
+      "address": "Хатаи, м. 28 Мая",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.167,
+        "y": 0.7
+      }
+    },
+    {
+      "id": "M1520009",
+      "address": "Бинагади, М.Хади 7",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.124,
+        "y": 0.581
+      }
+    },
+    {
+      "id": "M1520010",
+      "address": "Сураханы, Д.Алиева 33",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.485,
+        "y": 0.284
+      }
+    },
+    {
+      "id": "M1520011",
+      "address": "Низами, 8 км",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.659,
+        "y": 0.498
+      }
+    },
+    {
+      "id": "M1520012",
+      "address": "28 Мая, Шарифзаде 8",
+      "accepted": false,
+      "brigadeId": "br-2",
+      "pos": {
+        "x": 0.592,
+        "y": 0.836
+      }
+    }
+  ],
+  "branches": [
+    {
+      "id": "brch-1",
+      "name": "Филиал Ясамал",
+      "kind": "delivery",
+      "status": "new",
+      "amounts": [
+        {
+          "currency": "AZN",
+          "lines": [
+            {
+              "nominal": 100,
+              "count": 200
+            },
+            {
+              "nominal": 50,
+              "count": 200
+            }
+          ],
+          "total": 30000
+        },
+        {
+          "currency": "USD",
+          "lines": [
+            {
+              "nominal": 100,
+              "count": 50
+            }
+          ],
+          "total": 5000
+        }
+      ],
+      "pos": {
+        "x": 0.28,
+        "y": 0.3
+      },
+      "brigadeId": "br-1"
+    },
+    {
+      "id": "brch-2",
+      "name": "Филиал Нариманов",
+      "kind": "pickup",
+      "status": "in_progress",
+      "amounts": [
+        {
+          "currency": "AZN",
+          "lines": [
+            {
+              "nominal": 100,
+              "count": 300
+            },
+            {
+              "nominal": 50,
+              "count": 100
+            }
+          ],
+          "total": 35000
+        }
+      ],
+      "pos": {
+        "x": 0.7,
+        "y": 0.62
+      },
+      "brigadeId": "br-1"
+    },
+    {
+      "id": "brch-3",
+      "name": "Филиал Сумгаит",
+      "kind": "delivery",
+      "status": "in_transit",
+      "amounts": [
+        {
+          "currency": "AZN",
+          "lines": [
+            {
+              "nominal": 200,
+              "count": 100
+            },
+            {
+              "nominal": 100,
+              "count": 150
+            }
+          ],
+          "total": 35000
+        }
+      ],
+      "pos": {
+        "x": 0.55,
+        "y": 0.82
+      },
+      "brigadeId": "br-2"
+    },
+    {
+      "id": "brch-4",
+      "name": "Филиал Гянджлик",
+      "kind": "pickup",
+      "status": "new",
+      "brigadeId": "",
+      "amounts": [
+        {
+          "currency": "AZN",
+          "lines": [
+            {
+              "nominal": 100,
+              "count": 120
+            },
+            {
+              "nominal": 50,
+              "count": 60
+            }
+          ],
+          "total": 15000
+        }
+      ],
+      "pos": {
+        "x": 0.62,
+        "y": 0.42
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "rt-1",
+      "brigadeId": "br-1",
+      "name": "Маршрут · Бригада 1",
+      "status": "in_progress",
+      "stops": [
+        {
+          "seq": 1,
+          "pointId": "A0100001",
+          "type": "atm",
+          "status": "done"
+        },
+        {
+          "seq": 2,
+          "pointId": "A0100002",
+          "type": "atm",
+          "status": "done"
+        },
+        {
+          "seq": 3,
+          "pointId": "A0100003",
+          "type": "atm",
+          "status": "done"
+        },
+        {
+          "seq": 4,
+          "pointId": "A0100004",
+          "type": "atm",
+          "status": "active"
+        },
+        {
+          "seq": 5,
+          "pointId": "M1510001",
+          "type": "terminal",
+          "status": "pending"
+        },
+        {
+          "seq": 6,
+          "pointId": "A0100006",
+          "type": "atm",
+          "status": "problem"
+        },
+        {
+          "seq": 7,
+          "pointId": "brch-2",
+          "type": "branch",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "rt-2",
+      "brigadeId": "br-2",
+      "name": "Маршрут · Бригада 2",
+      "status": "planned",
+      "stops": [
+        {
+          "seq": 1,
+          "pointId": "A0100007",
+          "type": "atm",
+          "status": "active"
+        },
+        {
+          "seq": 2,
+          "pointId": "A0100008",
+          "type": "atm",
+          "status": "pending"
+        },
+        {
+          "seq": 3,
+          "pointId": "brch-3",
+          "type": "branch",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "generated": "2026-12-03",
+  "assignments": [
+    {
+      "id": "asg-1",
+      "branchId": "brch-4",
+      "brigadeId": "br-1",
+      "status": "pending",
+      "createdAt": "09:05",
+      "assignedBy": "Администратор",
+      "note": "Ближайший филиал к текущей точке"
+    }
+  ]
+}
