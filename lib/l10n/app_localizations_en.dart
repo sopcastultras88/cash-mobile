@@ -346,4 +346,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get amountsLabel => 'Amounts';
+
+  @override
+  String get arrivedAt => 'Arrived';
+
+  @override
+  String get pointTypeAtm => 'ATM';
+
+  @override
+  String get pointTypeTerminal => 'Terminal';
+
+  @override
+  String get pointTypeBranch => 'Branch';
+
+  @override
+  String get taskType => 'Task';
+
+  @override
+  String get taskCollection => 'Cash collection';
+
+  @override
+  String get brigadeLabel => 'Crew';
+
+  @override
+  String get otpTitle => 'Branch confirmation';
+
+  @override
+  String get otpPrompt => 'Enter the four-digit code. Demo code: 1234';
+
+  @override
+  String get otpConfirm => 'Confirm';
+
+  @override
+  String get otpWrong => 'Wrong code, try again';
+
+  @override
+  String get otpSuccess => 'Branch confirmed the receipt';
 }

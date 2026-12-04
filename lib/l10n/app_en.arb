@@ -112,5 +112,17 @@
   "noAssignments": "No new assignments",
   "assignedByLabel": "Assigned by",
   "sendReject": "Send decline",
-  "amountsLabel": "Amounts"
+  "amountsLabel": "Amounts",
+  "arrivedAt": "Arrived",
+  "pointTypeAtm": "ATM",
+  "pointTypeTerminal": "Terminal",
+  "pointTypeBranch": "Branch",
+  "taskType": "Task",
+  "taskCollection": "Cash collection",
+  "brigadeLabel": "Crew",
+  "otpTitle": "Branch confirmation",
+  "otpPrompt": "Enter the four-digit code. Demo code: 1234",
+  "otpConfirm": "Confirm",
+  "otpWrong": "Wrong code, try again",
+  "otpSuccess": "Branch confirmed the receipt"
 }

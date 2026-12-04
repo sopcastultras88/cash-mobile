@@ -112,5 +112,17 @@
   "noAssignments": "Yeni təyinat yoxdur",
   "assignedByLabel": "Təyin edən",
   "sendReject": "İmtinanı göndər",
-  "amountsLabel": "Məbləğlər"
+  "amountsLabel": "Məbləğlər",
+  "arrivedAt": "Gəldim",
+  "pointTypeAtm": "Bankomat",
+  "pointTypeTerminal": "Terminal",
+  "pointTypeBranch": "Filial",
+  "taskType": "Tapşırıq",
+  "taskCollection": "İnkassasiya",
+  "brigadeLabel": "Briqada",
+  "otpTitle": "Filialın təsdiqi",
+  "otpPrompt": "Dörd rəqəmli kodu daxil edin. Demo kod: 1234",
+  "otpConfirm": "Təsdiqlə",
+  "otpWrong": "Kod yanlışdır, yenidən cəhd edin",
+  "otpSuccess": "Filial qəbulu təsdiqlədi"
 }

@@ -112,7 +112,13 @@ class BranchDetailScreen extends StatelessWidget {
           const SizedBox(height: 18),
           if (!isDone)
             FilledButton(
-              onPressed: () => _advance(context, state, branch!),
+              onPressed: () {
+                if (branch!.kind == 'delivery' && branch.status == 'delivered') {
+                  _confirmWithOtp(context, state, branch);
+                } else {
+                  _advance(context, state, branch);
+                }
+              },
               child: Text(_buttonLabel(context, steps, currentIndex)),
             ),
           if (branch.kind == 'delivery' && branch.status == 'delivered') ...[
@@ -189,8 +195,73 @@ class BranchDetailScreen extends StatelessWidget {
     );
   }
 
+  /// Подтверждение филиала кодом: имитация OTP из мока.
+  Future<void> _confirmWithOtp(BuildContext context, AppState state, BranchPoint branch) async {
+    final code = await showDialog<String>(
+      context: context,
+      builder: (ctx) => const _OtpDialog(),
+    );
+    if (code == null || !context.mounted) return;
+    if (code != '1234') {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.otpWrong)));
+      return;
+    }
+    state.advanceBranch(branch.id);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.otpSuccess)));
+  }
+
   void _advance(BuildContext context, AppState state, BranchPoint branch) {
     state.advanceBranch(branch.id);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.problemSaved)));
+  }
+}
+
+class _OtpDialog extends StatefulWidget {
+  const _OtpDialog();
+
+  @override
+  State<_OtpDialog> createState() => _OtpDialogState();
+}
+
+class _OtpDialogState extends State<_OtpDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(context.l10n.otpTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(context.l10n.otpPrompt, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            keyboardType: TextInputType.number,
+            maxLength: 4,
+            autofocus: true,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 22, letterSpacing: 10, fontWeight: FontWeight.w600),
+            decoration: const InputDecoration(counterText: ''),
+            onSubmitted: (v) => Navigator.of(context).pop(v),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.l10n.cancel)),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
+          child: Text(context.l10n.otpConfirm),
+        ),
+      ],
+    );
   }
 }

@@ -20,6 +20,7 @@ class PointDetailScreen extends StatefulWidget {
 
 class _PointDetailScreenState extends State<PointDetailScreen> {
   bool _arrived = false;
+  String? _arrivedAt;
   bool _success = true;
   String? _reason;
   String? _photoPath;
@@ -107,6 +108,12 @@ class _PointDetailScreenState extends State<PointDetailScreen> {
                   Text(_address(state) ?? '',
                       style: t.textTheme.bodySmall
                           ?.copyWith(color: t.colorScheme.onSurface.withValues(alpha: 0.65))),
+                  const SizedBox(height: 10),
+                  _detailRow(context, context.l10n.pointTitle, _typeLabel(context, stop.type)),
+                  _detailRow(context, context.l10n.brigadeLabel, state.brigade?.name ?? '—'),
+                  _detailRow(context, context.l10n.taskType, context.l10n.taskCollection),
+                  if (_arrivedAt != null)
+                    _detailRow(context, context.l10n.arrivedAt, _arrivedAt!),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -123,11 +130,46 @@ class _PointDetailScreenState extends State<PointDetailScreen> {
           const SizedBox(height: 16),
           if (!_arrived)
             FilledButton(
-              onPressed: () => setState(() => _arrived = true),
+              onPressed: () => setState(() {
+                _arrived = true;
+                final now = DateTime.now();
+                _arrivedAt = now.hour.toString().padLeft(2, '0') + ':' + now.minute.toString().padLeft(2, '0');
+              }),
               child: Text(context.l10n.arrived),
             )
           else
             _resultBlock(context, state, t),
+        ],
+      ),
+    );
+  }
+
+  String _typeLabel(BuildContext context, PointType type) {
+    switch (type) {
+      case PointType.atm:
+        return context.l10n.pointTypeAtm;
+      case PointType.terminal:
+        return context.l10n.pointTypeTerminal;
+      case PointType.branch:
+        return context.l10n.pointTypeBranch;
+    }
+  }
+
+  Widget _detailRow(BuildContext context, String label, String value) {
+    final t = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(
+        children: [
+          Text(label,
+              style: t.textTheme.bodySmall
+                  ?.copyWith(color: t.colorScheme.onSurface.withValues(alpha: 0.55))),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(value,
+                textAlign: TextAlign.right,
+                style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+          ),
         ],
       ),
     );

@@ -112,5 +112,17 @@
   "noAssignments": "Новых назначений нет",
   "assignedByLabel": "Назначил",
   "sendReject": "Отправить отказ",
-  "amountsLabel": "Суммы"
+  "amountsLabel": "Суммы",
+  "arrivedAt": "Прибыл",
+  "pointTypeAtm": "Банкомат",
+  "pointTypeTerminal": "Терминал",
+  "pointTypeBranch": "Филиал",
+  "taskType": "Задание",
+  "taskCollection": "Инкассация",
+  "brigadeLabel": "Бригада",
+  "otpTitle": "Подтверждение филиала",
+  "otpPrompt": "Введите код из четырёх цифр. Демо-код: 1234",
+  "otpConfirm": "Подтвердить",
+  "otpWrong": "Неверный код, попробуйте снова",
+  "otpSuccess": "Филиал подтвердил получение"
 }

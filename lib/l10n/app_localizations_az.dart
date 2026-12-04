@@ -348,4 +348,40 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get amountsLabel => 'Məbləğlər';
+
+  @override
+  String get arrivedAt => 'Gəldim';
+
+  @override
+  String get pointTypeAtm => 'Bankomat';
+
+  @override
+  String get pointTypeTerminal => 'Terminal';
+
+  @override
+  String get pointTypeBranch => 'Filial';
+
+  @override
+  String get taskType => 'Tapşırıq';
+
+  @override
+  String get taskCollection => 'İnkassasiya';
+
+  @override
+  String get brigadeLabel => 'Briqada';
+
+  @override
+  String get otpTitle => 'Filialın təsdiqi';
+
+  @override
+  String get otpPrompt => 'Dörd rəqəmli kodu daxil edin. Demo kod: 1234';
+
+  @override
+  String get otpConfirm => 'Təsdiqlə';
+
+  @override
+  String get otpWrong => 'Kod yanlışdır, yenidən cəhd edin';
+
+  @override
+  String get otpSuccess => 'Filial qəbulu təsdiqlədi';
 }

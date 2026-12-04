@@ -777,6 +777,78 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Суммы'**
   String get amountsLabel;
+
+  /// No description provided for @arrivedAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прибыл'**
+  String get arrivedAt;
+
+  /// No description provided for @pointTypeAtm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Банкомат'**
+  String get pointTypeAtm;
+
+  /// No description provided for @pointTypeTerminal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Терминал'**
+  String get pointTypeTerminal;
+
+  /// No description provided for @pointTypeBranch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Филиал'**
+  String get pointTypeBranch;
+
+  /// No description provided for @taskType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задание'**
+  String get taskType;
+
+  /// No description provided for @taskCollection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Инкассация'**
+  String get taskCollection;
+
+  /// No description provided for @brigadeLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бригада'**
+  String get brigadeLabel;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтверждение филиала'**
+  String get otpTitle;
+
+  /// No description provided for @otpPrompt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите код из четырёх цифр. Демо-код: 1234'**
+  String get otpPrompt;
+
+  /// No description provided for @otpConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердить'**
+  String get otpConfirm;
+
+  /// No description provided for @otpWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный код, попробуйте снова'**
+  String get otpWrong;
+
+  /// No description provided for @otpSuccess.
+  ///
+  /// In ru, this message translates to:
+  /// **'Филиал подтвердил получение'**
+  String get otpSuccess;
 }
 
 class _AppLocalizationsDelegate

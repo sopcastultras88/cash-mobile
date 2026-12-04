@@ -20,6 +20,7 @@ class HomeScreen extends StatelessWidget {
     final terminals = state.myTerminals;
     final branches = state.myBranches;
     final route = state.myRoute;
+    final routesCount = state.myRoutes.length;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
@@ -114,7 +115,7 @@ class HomeScreen extends StatelessWidget {
             _tile(context, Icons.account_balance_outlined, context.l10n.branches, branches.length,
                 onTap: () => Navigator.of(context)
                     .push(MaterialPageRoute(builder: (_) => const BranchesScreen()))),
-              _tile(context, Icons.route_outlined, context.l10n.routes, route?.stops.length ?? 0,
+              _tile(context, Icons.route_outlined, context.l10n.routes, routesCount,
                   onTap: () => _soon(context)),
             ],
           );

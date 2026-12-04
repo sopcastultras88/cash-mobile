@@ -1310,6 +1310,33 @@
         "lat": 40.4,
         "lon": 49.93
       }
+    },
+    {
+      "id": "brch-5",
+      "name": "Филиал Ахмедли",
+      "kind": "delivery",
+      "status": "new",
+      "brigadeId": "br-1",
+      "amounts": [
+        {
+          "currency": "AZN",
+          "lines": [
+            {
+              "nominal": 200,
+              "count": 50
+            },
+            {
+              "nominal": 100,
+              "count": 100
+            }
+          ],
+          "total": 20000
+        }
+      ],
+      "pos": {
+        "lat": 40.395,
+        "lon": 49.95
+      }
     }
   ],
   "routes": [
@@ -1385,6 +1412,26 @@
           "seq": 3,
           "pointId": "brch-3",
           "type": "branch",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "rt-3",
+      "brigadeId": "br-1",
+      "name": "Маршрут · Бригада 1 · вечерний",
+      "status": "planned",
+      "stops": [
+        {
+          "seq": 1,
+          "pointId": "A0100008",
+          "type": "atm",
+          "status": "pending"
+        },
+        {
+          "seq": 2,
+          "pointId": "A0100009",
+          "type": "atm",
           "status": "pending"
         }
       ]

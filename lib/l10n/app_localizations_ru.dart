@@ -347,4 +347,40 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get amountsLabel => 'Суммы';
+
+  @override
+  String get arrivedAt => 'Прибыл';
+
+  @override
+  String get pointTypeAtm => 'Банкомат';
+
+  @override
+  String get pointTypeTerminal => 'Терминал';
+
+  @override
+  String get pointTypeBranch => 'Филиал';
+
+  @override
+  String get taskType => 'Задание';
+
+  @override
+  String get taskCollection => 'Инкассация';
+
+  @override
+  String get brigadeLabel => 'Бригада';
+
+  @override
+  String get otpTitle => 'Подтверждение филиала';
+
+  @override
+  String get otpPrompt => 'Введите код из четырёх цифр. Демо-код: 1234';
+
+  @override
+  String get otpConfirm => 'Подтвердить';
+
+  @override
+  String get otpWrong => 'Неверный код, попробуйте снова';
+
+  @override
+  String get otpSuccess => 'Филиал подтвердил получение';
 }

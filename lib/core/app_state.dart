@@ -103,6 +103,14 @@ class AppState extends ChangeNotifier {
 
   RoutePlan? get myRoute => _data?.routeFor(brigade?.id ?? '');
 
+  /// Все маршруты бригады: у бригады может быть несколько, как в макете.
+  List<RoutePlan> get myRoutes {
+    final d = _data;
+    final b = brigade;
+    if (d == null || b == null) return const [];
+    return d.routes.where((r) => r.brigadeId == b.id).toList();
+  }
+
   RouteStop? get activeStop {
     final route = myRoute;
     if (route == null) return null;
@@ -293,8 +301,43 @@ class AppState extends ChangeNotifier {
     }
     if (changed > 0) {
       audit.insert(0, AuditEntry(action: 'terminals.accept_all', user: _user?.name ?? '', at: DateTime.now()));
+      _includeAcceptedTerminalsInRoute();
       notifyListeners();
     }
+  }
+
+  /// После массового приёма принятые терминалы попадают в маршрут бригады,
+  /// если их там ещё нет: так выполняется требование «терминалы включаются в инкассацию».
+  void _includeAcceptedTerminalsInRoute() {
+    final data = _data;
+    final route = myRoute;
+    if (data == null || route == null) return;
+    final existing = route.stops.map((s) => s.pointId).toSet();
+    var seq = route.stops.isEmpty ? 0 : route.stops.map((s) => s.seq).reduce((a, b) => a > b ? a : b);
+    var hasActive = route.stops.any((s) => s.status == PointStatus.active);
+    final added = <RouteStop>[];
+    for (final t in myTerminals) {
+      if (!t.accepted || existing.contains(t.id)) continue;
+      seq++;
+      added.add(RouteStop(
+        seq: seq,
+        pointId: t.id,
+        type: PointType.terminal,
+        status: hasActive ? PointStatus.pending : PointStatus.active,
+      ));
+      hasActive = true;
+      existing.add(t.id);
+    }
+    if (added.isEmpty) return;
+    final ri = data.routes.indexWhere((r) => r.id == route.id);
+    if (ri < 0) return;
+    data.routes[ri] = RoutePlan(
+      id: route.id,
+      brigadeId: route.brigadeId,
+      name: route.name,
+      status: route.status,
+      stops: [...route.stops, ...added],
+    );
   }
 
   /// Переводит филиал на следующий шаг и пишет действие в аудит.

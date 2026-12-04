@@ -12,9 +12,9 @@ void main() {
     expect(data.terminals.length, 102);
     expect(data.terminals.where((t) => t.brigadeId == 'br-1').length, 90);
     expect(data.terminals.where((t) => t.brigadeId == 'br-2').length, 12);
-    expect(data.branches.length, 4);
+    expect(data.branches.length, 5);
     expect(data.assignments.length, 1);
-    expect(data.routes.length, 2);
+    expect(data.routes.length, 3);
   });
 
   test('Авторизация: верный пароль пускает, неверный нет', () async {
