@@ -1,6 +1,9 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
@@ -9,7 +12,7 @@ import '../../core/models.dart';
 import '../../core/ui.dart';
 import 'point_detail_screen.dart';
 
-/// Одна остановка маршрута, уже связанная с точкой из данных.
+/// Остановка маршрута, связанная с точкой из данных.
 class StopView {
   final RouteStop stop;
   final String id;
@@ -23,6 +26,8 @@ class StopView {
     required this.pos,
     required this.isBranch,
   });
+
+  LatLng get latLng => LatLng(pos.lat, pos.lon);
 }
 
 class RouteScreen extends StatefulWidget {
@@ -34,7 +39,10 @@ class RouteScreen extends StatefulWidget {
 
 class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStateMixin {
   late final AnimationController _pulse;
+  final MapController _map = MapController();
   int? _selected;
+  bool _realMap = true;
+  int _tileErrors = 0;
 
   @override
   void initState() {
@@ -45,6 +53,7 @@ class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStat
   @override
   void dispose() {
     _pulse.dispose();
+    _map.dispose();
     super.dispose();
   }
 
@@ -55,7 +64,7 @@ class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStat
     final out = <StopView>[];
     for (final s in route.stops) {
       String address = '—';
-      GeoPos pos = const GeoPos(0.5, 0.5);
+      var pos = const GeoPos(40.3950, 49.8700);
       var isBranch = false;
       if (s.type == PointType.atm) {
         for (final a in data.atms) {
@@ -92,7 +101,7 @@ class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStat
     final t = Theme.of(context);
 
     if (stops.isEmpty) {
-      return Center(child: Text(context.l10n.emptyList));
+      return EmptyState(icon: Icons.route_outlined, title: context.l10n.emptyList);
     }
 
     final done = stops.where((s) => s.stop.status == PointStatus.done).length;
@@ -108,34 +117,43 @@ class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStat
           child: Row(
             children: [
               _counter(context, done.toString(), context.l10n.progressLabel, const Color(0xFF3FB950)),
-              const SizedBox(width: 20),
+              const SizedBox(width: 18),
               _counter(context, left.toString(), context.l10n.remainingLabel, t.colorScheme.primary),
-              const SizedBox(width: 20),
+              const SizedBox(width: 18),
               _counter(context, problem.toString(), context.l10n.problemsLabel, const Color(0xFFF85149)),
               const Spacer(),
-              Text(state.myRoute?.name ?? '', style: t.textTheme.bodySmall),
+              IconButton(
+                tooltip: _realMap ? 'Схема' : 'Карта',
+                onPressed: () => setState(() => _realMap = !_realMap),
+                icon: Icon(_realMap ? Icons.grid_on : Icons.map_outlined),
+                visualDensity: VisualDensity.compact,
+              ),
             ],
           ),
         ),
         Expanded(
           flex: 5,
-          child: AnimatedBuilder(
-            animation: _pulse,
-            builder: (context, _) => GestureDetector(
-              onTapUp: (details) => _hitTest(context, stops, details.localPosition),
-              child: CustomPaint(
-                size: Size.infinite,
-                painter: _RouteMapPainter(
-                  stops: stops,
-                  pulse: _pulse.value,
-                  selected: _selected,
-                  accent: t.colorScheme.primary,
-                  bg: t.scaffoldBackgroundColor,
-                  grid: t.dividerColor,
-                  panel: t.colorScheme.surface,
+          child: Stack(
+            children: [
+              if (_realMap) _realMapWidget(stops) else _schematicMap(stops, t),
+              if (_realMap && _tileErrors >= 4)
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  bottom: 12,
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF161B22).withValues(alpha: 0.92),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Text(
+                      'Карта недоступна без сети — показана схема маршрута',
+                      style: TextStyle(fontSize: 12, color: Color(0xFFE6EDF3)),
+                    ),
+                  ),
                 ),
-              ),
-            ),
+            ],
           ),
         ),
         Expanded(
@@ -147,51 +165,142 @@ class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStat
             itemBuilder: (context, i) => _stopTile(context, stops[i], i),
           ),
         ),
-        if (selected != null)
-          SafeArea(
-            top: false,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-              decoration: BoxDecoration(
-                color: t.colorScheme.surface,
-                border: Border(top: BorderSide(color: t.dividerColor)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(selected.id + ' · ' + selected.address,
-                            style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                        Text(
-                          selected.isBranch ? 'Филиал' : (selected.stop.type == PointType.atm ? 'Банкомат' : 'Терминал'),
-                          style: t.textTheme.bodySmall
-                              ?.copyWith(color: t.colorScheme.onSurface.withValues(alpha: 0.6)),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (selected.stop.status == PointStatus.active)
-                    FilledButton(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(0, 36),
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                      ),
-                      onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => PointDetailScreen(seq: selected.stop.seq),
-                      )),
-                      child: Text(context.l10n.openPoint, style: const TextStyle(fontSize: 12)),
-                    )
-                  else
-                    StatusChip(status: selected.stop.status, compact: true),
-                ],
-              ),
-            ),
-          ),
+        if (selected != null) _selectedBar(context, selected),
       ],
     );
+  }
+
+  Widget _realMapWidget(List<StopView> stops) {
+    final points = stops.map((s) => s.latLng).toList();
+    final center = LatLng(
+      points.map((p) => p.latitude).reduce((a, b) => a + b) / points.length,
+      points.map((p) => p.longitude).reduce((a, b) => a + b) / points.length,
+    );
+
+    return FlutterMap(
+      mapController: _map,
+      options: MapOptions(
+        initialCenter: center,
+        initialZoom: 11.6,
+        minZoom: 9,
+        maxZoom: 18,
+        onTap: (_, __) => setState(() => _selected = null),
+      ),
+      children: [
+        TileLayer(
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'com.sopcastultras.cash_mobile',
+          maxZoom: 19,
+          errorTileCallback: (tile, error, stackTrace) {
+            _tileErrors++;
+            if (_tileErrors == 4 && mounted) setState(() {});
+          },
+        ),
+        PolylineLayer(
+          polylines: [
+            Polyline(
+              points: points,
+              strokeWidth: 3,
+              color: const Color(0xFF2F81F7).withValues(alpha: 0.75),
+            ),
+          ],
+        ),
+        MarkerLayer(
+          markers: [
+            for (var i = 0; i < stops.length; i++)
+              Marker(
+                point: stops[i].latLng,
+                width: 44,
+                height: 44,
+                child: _marker(stops[i], i),
+              ),
+          ],
+        ),
+        RichAttributionWidget(
+          alignment: AttributionAlignment.bottomLeft,
+          attributions: [TextSourceAttribution('OpenStreetMap contributors')],
+        ),
+      ],
+    );
+  }
+
+  Widget _marker(StopView view, int index) {
+    final color = statusColor(context, view.stop.status);
+    final active = view.stop.status == PointStatus.active;
+    final selected = _selected == index;
+    final sized = SizedBox(
+      width: 44,
+      height: 44,
+      child: Center(
+        child: Container(
+          width: 26,
+          height: 26,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: selected ? Colors.white : Colors.white.withValues(alpha: 0.85),
+              width: selected ? 3 : 2,
+            ),
+            boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 4, offset: Offset(0, 1))],
+          ),
+          child: Text(
+            view.stop.seq.toString(),
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0B0F14)),
+          ),
+        ),
+      ),
+    );
+
+    if (!active) {
+      return GestureDetector(onTap: () => _openStop(view, index), child: sized);
+    }
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, child) => Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 26 + _pulse.value * 14,
+            height: 26 + _pulse.value * 14,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: color.withValues(alpha: 0.22 * (1 - _pulse.value)),
+            ),
+          ),
+          GestureDetector(onTap: () => _openStop(view, index), child: child),
+        ],
+      ),
+      child: sized,
+    );
+  }
+
+  Widget _schematicMap(List<StopView> stops, ThemeData t) {
+    return GestureDetector(
+      onTapUp: (details) => _hitTest(context, stops, details.localPosition),
+      child: CustomPaint(
+        size: Size.infinite,
+        painter: _RouteMapPainter(
+          stops: stops,
+          pulse: _pulse.value,
+          selected: _selected,
+          accent: t.colorScheme.primary,
+          bg: t.scaffoldBackgroundColor,
+          grid: t.dividerColor,
+          panel: t.colorScheme.surface,
+        ),
+      ),
+    );
+  }
+
+  void _openStop(StopView view, int index) {
+    setState(() => _selected = index);
+    if (view.stop.status == PointStatus.active) {
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => PointDetailScreen(seq: view.stop.seq),
+      ));
+    }
   }
 
   Widget _counter(BuildContext context, String value, String label, Color color) {
@@ -211,14 +320,7 @@ class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStat
     final selected = _selected == index;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
-      onTap: () {
-        setState(() => _selected = selected ? null : index);
-        if (view.stop.status == PointStatus.active) {
-          Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => PointDetailScreen(seq: view.stop.seq),
-          ));
-        }
-      },
+      onTap: () => _openStop(view, index),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
@@ -265,18 +367,91 @@ class _RouteScreenState extends State<RouteScreen> with SingleTickerProviderStat
     );
   }
 
+  Widget _selectedBar(BuildContext context, StopView selected) {
+    final t = Theme.of(context);
+    return SafeArea(
+      top: false,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        decoration: BoxDecoration(
+          color: t.colorScheme.surface,
+          border: Border(top: BorderSide(color: t.dividerColor)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(selected.id + ' · ' + selected.address,
+                      style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  Text(
+                    selected.isBranch
+                        ? 'Филиал'
+                        : (selected.stop.type == PointType.atm ? 'Банкомат' : 'Терминал'),
+                    style: t.textTheme.bodySmall
+                        ?.copyWith(color: t.colorScheme.onSurface.withValues(alpha: 0.6)),
+                  ),
+                ],
+              ),
+            ),
+            if (selected.stop.status == PointStatus.active)
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 36),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                ),
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => PointDetailScreen(seq: selected.stop.seq),
+                )),
+                child: Text(context.l10n.openPoint, style: const TextStyle(fontSize: 12)),
+              )
+            else
+              StatusChip(status: selected.stop.status, compact: true),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _hitTest(BuildContext context, List<StopView> stops, Offset local) {
     final size = context.size ?? Size.zero;
     if (size.isEmpty) return;
+    final box = _bounds(stops);
     for (var i = 0; i < stops.length; i++) {
-      final dx = stops[i].pos.x * size.width;
-      final dy = stops[i].pos.y * size.height;
-      if ((Offset(dx, dy) - local).distance < 26) {
+      final p = _project(stops[i].pos, box, size);
+      if ((p - local).distance < 26) {
         setState(() => _selected = i);
         return;
       }
     }
   }
+}
+
+/// Границы маршрута для схематичной отрисовки.
+class _Bounds {
+  final double minLat, maxLat, minLon, maxLon;
+  const _Bounds(this.minLat, this.maxLat, this.minLon, this.maxLon);
+}
+
+_Bounds _bounds(List<StopView> stops) {
+  var minLat = 90.0, maxLat = -90.0, minLon = 180.0, maxLon = -180.0;
+  for (final s in stops) {
+    minLat = math.min(minLat, s.pos.lat);
+    maxLat = math.max(maxLat, s.pos.lat);
+    minLon = math.min(minLon, s.pos.lon);
+    maxLon = math.max(maxLon, s.pos.lon);
+  }
+  final padLat = math.max(0.01, (maxLat - minLat) * 0.18);
+  final padLon = math.max(0.01, (maxLon - minLon) * 0.18);
+  return _Bounds(minLat - padLat, maxLat + padLat, minLon - padLon, maxLon + padLon);
+}
+
+Offset _project(GeoPos pos, _Bounds b, Size size) {
+  final x = (pos.lon - b.minLon) / (b.maxLon - b.minLon) * size.width;
+  final y = (b.maxLat - pos.lat) / (b.maxLat - b.minLat) * size.height;
+  return Offset(x, y);
 }
 
 class _RouteMapPainter extends CustomPainter {
@@ -301,7 +476,6 @@ class _RouteMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = bg);
-
     final gridPaint = Paint()
       ..color = grid.withValues(alpha: 0.5)
       ..strokeWidth = 1;
@@ -312,19 +486,10 @@ class _RouteMapPainter extends CustomPainter {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
     }
 
-    final road = Paint()
-      ..color = grid.withValues(alpha: 0.9)
-      ..strokeWidth = 10
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(
-        Offset(0, size.height * 0.45), Offset(size.width, size.height * 0.52), road);
-    canvas.drawLine(
-        Offset(size.width * 0.35, 0), Offset(size.width * 0.42, size.height), road);
-
-    // Линия маршрута по порядку остановок
-    final path = Path();
+    final box = _bounds(stops);
+    final path = ui.Path();
     for (var i = 0; i < stops.length; i++) {
-      final p = Offset(stops[i].pos.x * size.width, stops[i].pos.y * size.height);
+      final p = _project(stops[i].pos, box, size);
       if (i == 0) {
         path.moveTo(p.dx, p.dy);
       } else {
@@ -342,39 +507,26 @@ class _RouteMapPainter extends CustomPainter {
 
     for (var i = 0; i < stops.length; i++) {
       final s = stops[i];
-      final p = Offset(s.pos.x * size.width, s.pos.y * size.height);
+      final p = _project(s.pos, box, size);
       final color = _statusColor(s.stop.status);
       final isActive = s.stop.status == PointStatus.active;
-      final isSelected = selected == i;
-
       if (isActive) {
         canvas.drawCircle(
           p,
           14 + pulse * 10,
-          Paint()
-            ..color = color.withValues(alpha: 0.22)
-            ..style = PaintingStyle.fill,
-        );
-        canvas.drawCircle(
-          p,
-          18 + pulse * 6,
-          Paint()
-            ..color = color.withValues(alpha: 0.35)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.5,
+          Paint()..color = color.withValues(alpha: 0.22),
         );
       }
-      if (isSelected) {
+      if (selected == i) {
         canvas.drawCircle(
           p,
-          23,
+          22,
           Paint()
-            ..color = accent.withValues(alpha: 0.9)
+            ..color = accent
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2,
         );
       }
-
       canvas.drawCircle(p, 12, Paint()..color = color);
       canvas.drawCircle(
         p,
@@ -384,7 +536,6 @@ class _RouteMapPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2,
       );
-
       final label = TextPainter(
         text: TextSpan(
           text: s.stop.seq.toString(),

@@ -43,11 +43,13 @@ PointType pointTypeFrom(String raw) {
   }
 }
 
+/// Географическая точка: широта и долгота в градусах.
 class GeoPos {
-  final double x;
-  final double y;
-  const GeoPos(this.x, this.y);
-  factory GeoPos.fromJson(Map<String, dynamic> j) => GeoPos((j['x'] as num).toDouble(), (j['y'] as num).toDouble());
+  final double lat;
+  final double lon;
+  const GeoPos(this.lat, this.lon);
+  factory GeoPos.fromJson(Map<String, dynamic> j) =>
+      GeoPos((j['lat'] as num).toDouble(), (j['lon'] as num).toDouble());
 }
 
 class MoneyLine {

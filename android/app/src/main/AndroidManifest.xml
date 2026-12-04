@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Карта загружает тайлы из сети: без этого разрешения release-сборка останется без карты. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="cash_mobile"
         android:name="${applicationName}"
